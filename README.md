@@ -18,7 +18,7 @@ der Systemtechniker-Weiterbildung – gemacht für die Open-Book-Prüfung.
 > Du brauchst **kein GitHub-Konto** und musst **nichts installieren**.
 
 1. **Hier klicken:** 👉 **[Neueste Version öffnen](../../releases/latest)**
-2. Ganz unten bei **«Assets»** auf **`EAG_Nachschlagewerk.exe`** klicken. Der Download startet (ca. 60 MB).
+2. Ganz unten bei **«Assets»** auf **`EAG_Nachschlagewerk.exe`** klicken. Der Download startet (ca. 49 MB).
 3. Die Datei an einen Ort deiner Wahl verschieben (z. B. Desktop oder USB-Stick) und **doppelklicken**.
 
 Fertig – das Nachschlagewerk öffnet sich in einem eigenen Fenster und funktioniert **ohne Internet**.
