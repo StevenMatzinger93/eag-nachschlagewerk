@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITEL__ · v__VERSION__</title>
+<style>
+:root{--side:390px;--pw:900px;--acc:#1d4ed8;--bg:#e9e7e3;--ink:#1f2328;--mut:#6b7280;--line:#d6d3ce;--hl:rgba(255,221,0,.45);--cur:rgba(255,120,0,.55)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font:14px/1.4 system-ui,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink)}
+#app{display:grid;grid-template-columns:var(--side) 1fr;grid-template-rows:auto 1fr;height:100vh}
+header{grid-column:1/3;display:flex;align-items:center;gap:14px;padding:6px 12px;background:#24292f;color:#fff;flex-wrap:wrap}
+header .brand{font-weight:700;white-space:nowrap}
+header .pos{flex:1;min-width:220px;font-size:13px;opacity:.95;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header .pos b{color:#fdba74}
+header .grp{display:flex;align-items:center;gap:4px;font-size:13px}
+header input{width:58px;padding:3px 5px;border-radius:4px;border:0}
+header button{background:#3b4249;color:#fff;border:1px solid #555;border-radius:4px;padding:3px 9px;cursor:pointer;font-size:13px}
+header button:hover{background:#4b535b}
+#hitc{min-width:70px;text-align:center}
+aside{overflow:auto;border-right:1px solid var(--line);background:#fafaf9;padding:10px 12px 40px}
+aside label.f{display:block;font-size:12px;color:var(--mut);margin:6px 0 2px}
+aside input[type=search]{width:100%;padding:7px 9px;font-size:15px;border:1px solid #bbb;border-radius:6px}
+#q{border-color:var(--acc)!important;outline-color:var(--acc)}
+.opts{margin:8px 0;font-size:13px;display:grid;gap:3px}
+.opts .row{display:flex;flex-wrap:wrap;gap:4px 12px}
+.hint{font-size:11.5px;color:var(--mut);margin-top:4px}
+details.src{border:1px solid var(--line);border-radius:6px;padding:4px 8px;margin:8px 0;background:#fff}
+details.src summary{cursor:pointer;font-size:13px;font-weight:600}
+.srcl{display:grid;gap:2px;margin-top:4px;font-size:12.5px}
+.srcl label{display:flex;gap:6px;align-items:flex-start}
+.srcl .n{margin-left:auto;color:var(--mut);font-variant-numeric:tabular-nums}
+.srcl .k{color:var(--acc);font-weight:600;font-size:11px}
+.btns{display:flex;gap:6px;margin:4px 0}
+.btns button,.chip{font-size:12px;padding:2px 8px;border:1px solid #bbb;background:#fff;border-radius:12px;cursor:pointer}
+.chip{background:#fff3e8;border-color:var(--acc);color:var(--acc);display:inline-block;margin:4px 0}
+h3{font-size:13px;margin:14px 0 4px;text-transform:uppercase;letter-spacing:.04em;color:#444}
+.sum{font-weight:600;margin:10px 0 4px}
+.tl a,.toc a{display:block;padding:2px 4px;border-radius:4px;color:inherit;text-decoration:none;cursor:pointer}
+.tl a:hover,.toc a:hover,.hit:hover{background:#f1ede6}
+.pg{float:right;color:var(--mut);font-size:12px;margin-left:6px}
+.bar{display:grid;grid-template-columns:1fr 90px 34px;gap:6px;align-items:center;font-size:12.5px;cursor:pointer;padding:1px 3px;border-radius:4px}
+.bar:hover{background:#f1ede6}
+.bar .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .b{height:8px;background:#eee;border-radius:4px;overflow:hidden}
+.bar .b i{display:block;height:100%;background:var(--acc)}
+.bar .c{text-align:right;font-variant-numeric:tabular-nums}
+.dg{margin-top:10px}
+.dg>.dh{font-weight:700;font-size:13px;background:#24292f;color:#fff;padding:3px 7px;border-radius:4px}
+.cg{margin:6px 0 0 4px}
+.cg>.ch{font-weight:600;font-size:12.5px;color:var(--acc)}
+.sg{margin:3px 0 4px 8px}
+.sg>.sh{font-size:12.5px;font-weight:600;color:#333}
+.hit{font-size:12.5px;padding:3px 6px;margin:2px 0;border-left:3px solid #ddd;cursor:pointer;border-radius:0 4px 4px 0}
+.hit.cur{border-left-color:var(--acc);background:#fff3e8}
+.hit .pg{float:none;margin:0 4px 0 0}
+mark{background:#ffe066;padding:0 1px;border-radius:2px}
+.more{font-size:12px;color:var(--acc);cursor:pointer;margin-left:6px;background:none;border:0;padding:2px}
+.toc details{margin:1px 0}
+.toc summary{cursor:pointer;font-weight:600;font-size:13px;padding:2px 0}
+.toc .l2{padding-left:14px;font-size:13px}
+.toc .l3{padding-left:28px;font-size:12px;color:#444}
+.toc .l9{padding-left:28px;font-size:12px;color:#666;font-style:italic}
+.toc .num{color:var(--acc);font-weight:600;margin-right:4px}
+#viewer{overflow:auto;background:var(--bg);position:relative;padding:12px 0 60vh}
+.sep{width:var(--pw);margin:22px auto 10px;padding:9px 14px;background:#24292f;color:#fff;border-radius:6px;font-weight:700}
+.sep small{display:block;font-weight:400;opacity:.8}
+.sep .k{color:#fdba74;margin-right:8px}
+.page{width:var(--pw);margin:0 auto 12px;position:relative;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.page img{width:100%;height:100%;display:block;position:absolute;inset:0}
+.page .lab{position:absolute;right:-48px;top:4px;font-size:11px;color:#777;width:44px}
+.ov{position:absolute;inset:0;pointer-events:none}
+.ov i{position:absolute;background:var(--hl);mix-blend-mode:multiply;border-radius:2px}
+.ov i.cur{background:var(--cur);outline:2px solid #ea580c}
+.flash{animation:fl 1.2s}
+@keyframes fl{0%{box-shadow:0 0 0 6px #fb923c}100%{box-shadow:0 1px 4px rgba(0,0,0,.25)}}
+.empty{color:var(--mut);font-size:13px;margin:10px 0}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+  <div class="brand" title="Stand __STAND__ · __REPO__">__TITEL__ <span style="font-weight:400;opacity:.7;font-size:12px">v__VERSION__</span></div>
+  <div class="pos" id="pos">–</div>
+  <div class="grp">LH-Seite <input id="goto" type="text" inputmode="numeric" title="Gedruckte Seitenzahl im Lehrheft, Enter"><button id="gobtn">Los</button></div>
+  <div class="grp"><button id="zo" title="Verkleinern">−</button><span id="zv">100%</span><button id="zi" title="Vergrössern">+</button><button id="zf" title="An Breite anpassen">Breite</button></div>
+  <div class="grp"><button id="hp" title="Vorheriger Treffer (Shift+Enter)">▲</button><span id="hitc">0 / 0</span><button id="hn" title="Nächster Treffer (Enter)">▼</button></div>
+</header>
+<aside id="side">
+  <label class="f" for="q">Suchbegriff</label>
+  <input id="q" type="search" placeholder='z. B. schlupf   "87 Hz"   -servo' autocomplete="off">
+  <label class="f" for="q2">Eingrenzen – muss zusätzlich vorkommen</label>
+  <input id="q2" type="search" placeholder="z. B. stern" autocomplete="off">
+  <div class="opts">
+    <div class="row"><span>Begriffe zusammen:</span>
+      <label><input type="radio" name="sc" value="b"> gleicher Absatz</label>
+      <label><input type="radio" name="sc" value="p" checked> gleiche Seite</label>
+      <label><input type="radio" name="sc" value="s"> gleicher Abschnitt</label></div>
+    <div class="row"><label><input type="checkbox" id="ww"> ganzes Wort</label><label><input type="checkbox" id="to"> nur Titel</label></div>
+    <div class="hint">Mehrere Wörter = alle müssen vorkommen · "genaue Wortfolge" · -Begriff schliesst aus · Wortteile werden gefunden · Enter / Shift+Enter = nächster / vorheriger Treffer · Ctrl+F oder / = Suchfeld</div>
+  </div>
+  <details class="src" id="srcd"><summary>Quellen <span id="srcinfo"></span></summary>
+    <div class="btns"><button id="sall">Alle</button><button id="slh">Nur Lehrheft</button></div>
+    <div class="srcl" id="srcl"></div>
+  </details>
+  <div id="chf"></div>
+  <div id="res"></div>
+</aside>
+<main id="viewer"></main>
+</div>
+<script id="data" type="application/json">__DATA__</script>
+<script id="imgs" type="application/json">__IMGS__</script>
+<script>
+"use strict";
+const DATA=JSON.parse(document.getElementById('data').textContent);
+let IMG=JSON.parse(document.getElementById('imgs').textContent);
+const docs=DATA.docs, secs=DATA.secs, blocks=DATA.blocks, titles=DATA.titles;
+const CH={}; DATA.chapters.forEach(c=>CH[c.k]=c.t);
+const chName=k=>k==null?'ohne Kapitelzuordnung':k==='0'?'Vorspann (Titel, Inhaltsverzeichnis)':(k+' '+(CH[k]||''));
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function fold(s){let o='';for(const c of s){if(c==='ß'){o+='s';continue}const d=c.normalize('NFD')[0];o+=(d.length===1?d:c).toLowerCase().slice(0,1)||c}return o}
+// precompute
+blocks.forEach(b=>{b.f=fold(b[3])});
+titles.forEach(t=>{t.f=fold(t.t)});
+const secOf=b=>b[2]==null?null:secs[b[2]];
+const chOf=b=>{const s=secOf(b);return s?s.ch:null};
+// pages
+const pages=[]; // global index
+docs.forEach((d,di)=>d.pages.forEach((p,pi)=>{p.d=di;p.pi=pi;p.g=d.g0+pi;pages.push(p)}));
+const pageSecs={}; // for position display: per doc sorted secs
+secs.forEach((s,i)=>{(pageSecs[s.d]=pageSecs[s.d]||[]).push(i)});
+const lhLabel={}; docs[0].pages.forEach((p,i)=>lhLabel[p.l]=i);
+// ---------- viewer
+const viewer=$('viewer'); let zoom=1, baseW=900;
+function buildViewer(){
+  const fr=document.createDocumentFragment();
+  docs.forEach((d,di)=>{
+    const sp=document.createElement('div');sp.className='sep';sp.id='doc'+di;
+    sp.innerHTML=`<span class="k">${esc(d.k)}</span>${esc(d.n)}<small>${d.pages.length} Seite${d.pages.length>1?'n':''}${d.ch?' · '+esc(d.ch)+(!d.chfix?' (automatisch zugeordnet)':''):''}</small>`;
+    fr.appendChild(sp);
+    d.pages.forEach((p,pi)=>{
+      const e=document.createElement('div');e.className='page';e.id='pg'+p.g;e.dataset.g=p.g;
+      e.style.aspectRatio=(1/p.r).toFixed(5);
+      e.innerHTML=`<img alt="" decoding="async"><div class="ov"></div><div class="lab">${d.kind==='lh'?'S. '+esc(p.l):esc(d.k)+'<br>'+esc(p.l)}</div>`;
+      p.el=e; fr.appendChild(e);
+    });
+  });
+  viewer.appendChild(fr);
+}
+const loaded=new Set();
+const io=new IntersectionObserver(es=>{for(const e of es){const g=+e.target.dataset.g,img=e.target.firstChild;
+  if(e.isIntersecting){if(!img.src){img.src='data:image/webp;base64,'+IMG[g];}loaded.add(g);drawMarks(g)}
+  else{if(img.src){img.removeAttribute('src')}loaded.delete(g);e.target.children[1].innerHTML=''}}},{root:viewer,rootMargin:'2500px 0px'});
+function setW(){const w=Math.round(baseW*zoom);document.documentElement.style.setProperty('--pw',w+'px');$('zv').textContent=Math.round(zoom*100)+'%'}
+function fitW(){baseW=Math.max(300,Math.min(1000,viewer.clientWidth-80))}
+function curAnchor(){const p=pageAt(viewer.clientHeight*0.3);if(!p)return null;const r=p.el.getBoundingClientRect(),vr=viewer.getBoundingClientRect();return{p,f:(vr.top+viewer.clientHeight*0.3-r.top)/r.height}}
+function restore(a){if(!a)return;viewer.scrollTop=a.p.el.offsetTop+a.f*a.p.el.offsetHeight-viewer.clientHeight*0.3}
+function zoomTo(z){const a=curAnchor();zoom=Math.max(0.4,Math.min(3,z));setW();restore(a)}
+function pageAt(y){const vr=viewer.getBoundingClientRect();const el=document.elementFromPoint(vr.left+vr.width/2,vr.top+y);const pe=el&&el.closest?el.closest('.page'):null;
+  if(pe)return pages[+pe.dataset.g];
+  // fallback: binary search offsets
+  const t=viewer.scrollTop+y;let lo=0,hi=pages.length-1;while(lo<hi){const m=(lo+hi+1)>>1;if(pages[m].el.offsetTop<=t)lo=m;else hi=m-1}return pages[lo]}
+function secAt(di,pi,y){let r=null;for(const i of pageSecs[di]||[]){const s=secs[i];if(s.lvl===9&&docs[di].kind==='lh'){}if(s.p<pi||(s.p===pi&&s.y<=y))r=s;else break}return r}
+function updPos(){const a=curAnchor();if(!a)return;const p=a.p,d=docs[p.d];
+  const y=a.f*p.r*1000*(842/1000)*(1000/ (1000));
+  let s=null;const ys=Math.max(0,a.f)*p.r*1000; // in 1000-units
+  // sec y in pdf pt; convert: pt = units * W/1000 ; approx using A4 W=595.3
+  s=secAt(p.d,p.pi,ys*0.5953+4);
+  let main=s;if(d.kind==='lh'&&s){ // chapter + deepest section
+    const chap=CH[s.ch]?s.ch+' '+CH[s.ch]:'';const sn=(s.num?s.num+' ':'')+s.t;
+    $('pos').innerHTML=`<b>${esc(d.k)}</b> · Seite ${esc(p.l)} · ${esc(chap)}${sn&&s.lvl>1?' › '+esc(sn):''}`;}
+  else $('pos').innerHTML=`<b>${esc(d.k)}</b> · ${esc(d.n)} · Seite ${esc(d.pages[p.pi].l)}${s?' · '+esc(s.t.replace(/^Seite \d+[a-z]?: /,'')):''}`;
+}
+let posT=0;viewer.addEventListener('scroll',()=>{if(!posT)posT=setTimeout(()=>{posT=0;updPos()},80)});
+function gotoPage(g,yu,flash){const p=pages[g];const top=p.el.offsetTop+(yu!=null?yu/(p.r*1000)*p.el.offsetHeight-viewer.clientHeight*0.3:-8);viewer.scrollTop=Math.max(0,top);
+  if(flash){p.el.classList.remove('flash');void p.el.offsetWidth;p.el.classList.add('flash')}setTimeout(updPos,50)}
+const ptToU=(pt)=>pt/0.5953; // A4 width 595.3pt -> 1000 units
+// ---------- search
+let HITS=[], HI=-1, byPage={}, activeDocs=new Set(docs.map((d,i)=>i)), chFilter=null, lastQ=null;
+function parseQ(s){const pos=[],neg=[];const re=/(-?)"([^"]+)"|(-?)(\S+)/g;let m;while((m=re.exec(s))){const isNeg=(m[1]||m[3])==='-';let t=m[2]!=null?m[2]:m[4];t=fold(t.trim());if(!t||t==='-')continue;(isNeg?neg:pos).push(t)}return{pos,neg}}
+const isW=c=>c!=null&&/[\p{L}\p{N}]/u.test(c);
+function findAll(f,t,ww){const r=[];let i=f.indexOf(t);while(i>=0){if(!ww||(!isW(f[i-1])&&!isW(f[i+t.length])))r.push([i,i+t.length]);i=f.indexOf(t,i+1)}return r}
+function has(f,t,ww){return ww?findAll(f,t,ww).length>0:f.indexOf(t)>=0}
+function runSearch(){
+  const q1=$('q').value,q2=$('q2').value,sc=document.querySelector('input[name=sc]:checked').value,ww=$('ww').checked,tOnly=$('to').checked;
+  const A=parseQ(q1),B=parseQ(q2);const pos=[...A.pos,...B.pos],neg=[...A.neg,...B.neg];
+  HITS=[];HI=-1;byPage={};
+  if(!pos.length){renderEmpty();redrawAll();updCounter();updSrc({});return}
+  const docCount={};
+  // titles
+  const seenT=new Set();const tl=titles.filter(t=>pos.every(p=>has(t.f,p,ww))&&!neg.some(n=>has(t.f,n,ww))).filter(t=>{const k=t.d+'|'+t.p+'|'+t.f.replace(/^fortsetzung: /,'');if(seenT.has(k))return false;seenT.add(k);return true});
+  let res=[];// per block results
+  if(tOnly){
+    tl.forEach(t=>{docCount[t.d]=(docCount[t.d]||0)+1});
+    const tv=tl.filter(t=>activeDocs.has(t.d));
+    tv.forEach(t=>{const p=docs[t.d].pages[t.p];HITS.push({g:p.g,title:t,y:t.y?ptToU(t.y):0})});
+    renderResults(pos,tv,[],docCount,ww);redrawAll();updCounter();updSrc(docCount);return;
+  }
+  // group units
+  const units=new Map();
+  blocks.forEach((b,i)=>{if(chFilter!==null&&String(chOf(b))!==String(chFilter))return;
+    const key=sc==='b'?'b'+i:sc==='p'?'p'+b[0]+'_'+b[1]:'s'+b[0]+'_'+(b[2]==null?'x'+b[1]:b[2]);
+    let u=units.get(key);if(!u){u=[];units.set(key,u)}u.push(i)});
+  for(const [k,u] of units){
+    if(!pos.every(p=>u.some(i=>has(blocks[i].f,p,ww))))continue;
+    if(neg.some(n=>u.some(i=>has(blocks[i].f,n,ww))))continue;
+    for(const i of u){const b=blocks[i];let occ=[];pos.forEach(p=>occ.push(...findAll(b.f,p,ww)));if(!occ.length)continue;
+      occ.sort((a,c)=>a[0]-c[0]);docCount[b[0]]=(docCount[b[0]]||0)+occ.length;
+      if(activeDocs.has(b[0]))res.push({i,occ})}
+  }
+  res.sort((a,c)=>{const A=blocks[a.i],C=blocks[c.i];return docs[A[0]].g0+A[1]-(docs[C[0]].g0+C[1])||a.i-c.i});
+  res.forEach(r=>{const b=blocks[r.i];const g=docs[b[0]].g0+b[1];r.first=HITS.length;
+    r.occ.forEach(o=>{const box=boxesFor(b,o);HITS.push({g,bi:r.i,o,box,y:box.length?box[0][1]:0});(byPage[g]=byPage[g]||[]).push(HITS.length-1)})});
+  renderResults(pos,tl.filter(t=>activeDocs.has(t.d)),res,docCount,ww);
+  redrawAll();updCounter();updSrc(docCount);
+}
+function boxesFor(b,o){const offs=b[4],bx=b[5],r=[];for(let w=0;w<offs.length;w++){const s=offs[w],e=w+1<offs.length?offs[w+1]:b[3].length;if(e>o[0]&&s<o[1])r.push([bx[4*w],bx[4*w+1],bx[4*w+2],bx[4*w+3]])}return r}
+function drawMarks(g){const p=pages[g];const ov=p.el.children[1];const hs=byPage[g];if(!hs){ov.innerHTML='';return}
+  const H=p.r*1000;let h='';for(const k of hs){for(const x of HITS[k].box){h+=`<i class="${k===HI?'cur':''}" style="left:${x[0]/10-0.15}%;top:${x[1]/H*100-0.1}%;width:${(x[2]-x[0])/10+0.3}%;height:${(x[3]-x[1])/H*100+0.2}%"></i>`}}ov.innerHTML=h}
+function redrawAll(){pages.forEach(p=>{if(loaded.has(p.g))drawMarks(p.g);else p.el.children[1].innerHTML=''})}
+function updCounter(){$('hitc').textContent=(HITS.length?(HI+1)+' / ':'0 / ')+HITS.length}
+function goHit(k){if(!HITS.length)return;HI=(k+HITS.length)%HITS.length;const h=HITS[HI];
+  document.querySelectorAll('.hit.cur').forEach(e=>e.classList.remove('cur'));
+  if(h.bi!=null){const e=document.querySelector(`.hit[data-b="${h.bi}"]`);if(e){e.classList.add('cur');openParents(e);e.scrollIntoView({block:'nearest'})}}
+  gotoPage(h.g,h.y,!h.box);const prev=[...Object.keys(byPage)];redrawAll();updCounter()}
+function openParents(e){let x=e.parentElement;while(x&&x!==document.body){if(x.classList.contains('rest'))x.style.display='';x=x.parentElement}}
+function snippet(b,occ){const t=b[3];const c=occ[0][0];let s=Math.max(0,c-70),e=Math.min(t.length,c+130);
+  let h='';let cur=s;for(const o of occ){if(o[1]<=s||o[0]>=e||o[0]<cur)continue;h+=esc(t.slice(cur,o[0]))+'<mark>'+esc(t.slice(o[0],o[1]))+'</mark>';cur=o[1]}h+=esc(t.slice(cur,e));return(s>0?'…':'')+h+(e<t.length?'…':'')}
+function hlTitle(t,pos,ww){const f=fold(t);let occ=[];pos.forEach(p=>occ.push(...findAll(f,p,ww)));occ.sort((a,b)=>a[0]-b[0]);let h='',cur=0;for(const o of occ){if(o[0]<cur)continue;h+=esc(t.slice(cur,o[0]))+'<mark>'+esc(t.slice(o[0],o[1]))+'</mark>';cur=o[1]}return h+esc(t.slice(cur))}
+function pgLab(d,p){return docs[d].kind==='lh'?'S. '+docs[d].pages[p].l:docs[d].k+' S. '+docs[d].pages[p].l}
+function renderResults(pos,tl,res,docCount,ww){
+  const R=$('res');let h='';
+  const nPages=new Set(HITS.map(x=>x.g)).size;
+  h+=`<div class="sum">${HITS.length} Fundstelle${HITS.length===1?'':'n'} auf ${nPages} Seite${nPages===1?'':'n'}</div>`;
+  // titles
+  h+=`<h3>Kapitel und Titel mit dem Begriff</h3>`;
+  if(tl.length){h+='<div class="tl">';tl.slice(0,60).forEach((t,k)=>{h+=`<a data-t="${titles.indexOf(t)}"><span class="pg">${esc(pgLab(t.d,t.p))}</span>${docs[t.d].kind!=='lh'?'<b style="color:var(--acc);font-size:11px">'+esc(docs[t.d].k)+'</b> ':''}${hlTitle(t.t,pos,ww)}</a>`});if(tl.length>60)h+=`<div class="empty">… ${tl.length-60} weitere</div>`;h+='</div>'}
+  else h+='<div class="empty">Kein Titel enthält den Begriff.</div>';
+  if(!res.length){if(!$('to').checked)h+='<div class="empty">Keine Fundstellen im Text.</div>';R.innerHTML=h;bindRes();return}
+  // per chapter
+  const cc={};res.forEach(r=>{const k=String(chOf(blocks[r.i]));cc[k]=(cc[k]||0)+r.occ.length});
+  const keys=Object.keys(cc).sort((a,b)=>(a==='null')-(b==='null')||(+a)-(+b));const mx=Math.max(...Object.values(cc));
+  h+=`<h3>Wo kommt es vor?</h3>`;
+  keys.forEach(k=>{h+=`<div class="bar" data-ch="${k}" title="Auf dieses Kapitel eingrenzen"><span class="t">${esc(chName(k==='null'?null:k))}</span><span class="b"><i style="width:${cc[k]/mx*100}%"></i></span><span class="c">${cc[k]}</span></div>`});
+  // grouped
+  h+=`<h3>Fundstellen</h3>`;
+  let curD=-1,curC=null,curS=null,sn=0,open=false;
+  const close=()=>{if(open){h+='</div>';open=false}};
+  res.forEach(r=>{const b=blocks[r.i],s=secOf(b),c=String(chOf(b)),sk=b[2]==null?'x':b[2];
+    if(b[0]!==curD){close();if(curD>=0)h+='</div></div></div>';curD=b[0];curC=null;curS=null;h+=`<div class="dg"><div class="dh">${esc(docs[curD].k)} · ${esc(docs[curD].n)}</div><div><div>`}
+    if(c!==curC){close();h+=`</div><div class="cg"><div class="ch">${esc(chName(c==='null'?null:c))}${(s&&s.auto&&c!=='null')?' <span style="font-weight:400;color:#999">(autom.)</span>':''}</div>`;curC=c;curS=null}
+    if(sk!==curS){close();if(curS!==null)h+='</div>';curS=sk;sn=0;h+=`<div class="sg"><div class="sh">${s?esc((s.num?s.num+' ':'')+s.t):'—'}</div>`}
+    sn++;if(sn===4){h+=`<button class="more">+ weitere anzeigen</button><div class="rest" style="display:none">`;open=true}
+    h+=`<div class="hit" data-b="${r.i}" data-h="${r.first}"><span class="pg">${esc(pgLab(b[0],b[1]))}</span>${snippet(b,r.occ)}</div>`;
+  });
+  close();h+='</div></div></div></div>';
+  R.innerHTML=h;
+  R.querySelectorAll('.sg').forEach(g=>{const m=g.querySelector('.more');if(m){const n=g.querySelectorAll('.rest .hit').length;m.textContent=`+ ${n} weitere anzeigen`;m.onclick=()=>{const r=g.querySelector('.rest');const o=r.style.display==='none';r.style.display=o?'':'none';m.textContent=o?'weniger anzeigen':`+ ${n} weitere anzeigen`}}});
+  bindRes();
+}
+function bindRes(){const R=$('res');
+  R.querySelectorAll('.tl a').forEach(a=>a.onclick=()=>{const t=titles[+a.dataset.t];const p=docs[t.d].pages[t.p];gotoPage(p.g,t.y?ptToU(t.y):null,true)});
+  R.querySelectorAll('.hit').forEach(e=>e.onclick=()=>goHit(+e.dataset.h));
+  R.querySelectorAll('.bar').forEach(e=>e.onclick=()=>{chFilter=e.dataset.ch==='null'?'null':e.dataset.ch;renderChip();runSearch()});
+}
+function renderChip(){$('chf').innerHTML=chFilter!==null?`<span class="chip" id="chx">Nur Kapitel: ${esc(chName(chFilter==='null'?null:chFilter))} ✕</span>`:'';const x=$('chx');if(x)x.onclick=()=>{chFilter=null;renderChip();runSearch()}}
+// ---------- empty state: TOC
+function renderEmpty(){let h='<h3>Inhaltsverzeichnis Lehrheft</h3><div class="toc">';
+  const lh=secs.map((s,i)=>[s,i]).filter(([s])=>s.d===0&&s.ch!=='0');
+  let openD=false;
+  lh.forEach(([s,i])=>{if(s.lvl===1){if(openD)h+='</details>';h+=`<details><summary><span class="num">${esc(s.num)}</span>${esc(s.t)} <span class="pg">S. ${esc(docs[0].pages[s.p].l)}</span></summary>`;openD=true}
+    else h+=`<a class="l${Math.min(s.lvl,3)===3&&s.lvl!==9?3:s.lvl===9?9:2}" data-s="${i}"><span class="pg">${esc(docs[0].pages[s.p].l)}</span>${s.num?'<span class="num">'+esc(s.num)+'</span>':''}${esc(s.t)}</a>`});
+  if(openD)h+='</details>';
+  h+='</div><h3>Weitere Unterlagen</h3><div class="toc">';
+  docs.forEach((d,di)=>{if(!di)return;h+=`<details><summary><span class="num">${esc(d.k)}</span>${esc(d.n)}</summary><a class="l2" data-d="${di}"><i>${esc(d.ch||'')}</i></a>`;
+    (pageSecs[di]||[]).forEach(i=>{const s=secs[i];h+=`<a class="${s.task?'l3':'l2'}" data-s="${i}"><span class="pg">${s.p+1}</span>${s.num?'<span class="num">'+esc(s.num)+'</span>':''}${esc(s.t)}</a>`});h+='</details>'});
+  h+='</div>';$('res').innerHTML=h;
+  $('res').querySelectorAll('summary').forEach(sm=>sm.addEventListener('dblclick',()=>{}));
+  $('res').querySelectorAll('a[data-s]').forEach(a=>a.onclick=()=>{const s=secs[+a.dataset.s];gotoPage(docs[s.d].pages[s.p].g,s.y>0?ptToU(s.y):null,true)});
+  $('res').querySelectorAll('a[data-d]').forEach(a=>a.onclick=()=>{gotoPage(docs[+a.dataset.d].g0,null,true)});
+  $('res').querySelectorAll('.toc summary').forEach(sm=>sm.addEventListener('click',()=>{const a=sm.parentElement.querySelector('a[data-s]');if(a&&!sm.parentElement.open){a.click()}}));
+}
+// ---------- sources
+function buildSrc(){let h='';docs.forEach((d,i)=>{h+=`<label><input type="checkbox" data-d="${i}" checked><span><span class="k">${esc(d.k)}</span> ${esc(d.n)}</span><span class="n" id="sc${i}"></span></label>`});$('srcl').innerHTML=h;
+  $('srcl').querySelectorAll('input').forEach(c=>c.onchange=()=>{const d=+c.dataset.d;c.checked?activeDocs.add(d):activeDocs.delete(d);runSearch()});
+  $('sall').onclick=()=>setSrc(()=>true);$('slh').onclick=()=>setSrc(i=>i===0)}
+function setSrc(fn){activeDocs=new Set();$('srcl').querySelectorAll('input').forEach(c=>{const d=+c.dataset.d;c.checked=fn(d);if(c.checked)activeDocs.add(d)});runSearch()}
+function updSrc(cnt){docs.forEach((d,i)=>{$('sc'+i).textContent=cnt[i]!=null?cnt[i]:($('q').value.trim()?'0':'')});$('srcinfo').textContent=`(${activeDocs.size} von ${docs.length} aktiv)`}
+// ---------- events
+let tmr=0;const sched=()=>{clearTimeout(tmr);tmr=setTimeout(runSearch,160)};
+['q','q2'].forEach(id=>{$(id).addEventListener('input',sched);$(id).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();clearTimeout(tmr);const q=$('q').value+'|'+$('q2').value;if(lastQ!==q){runSearch();lastQ=q}goHit(e.shiftKey?HI-1:HI+1)}})});
+document.querySelectorAll('input[name=sc],#ww,#to').forEach(e=>e.addEventListener('change',runSearch));
+$('hn').onclick=()=>goHit(HI+1);$('hp').onclick=()=>goHit(HI-1);
+$('zi').onclick=()=>zoomTo(zoom*1.15);$('zo').onclick=()=>zoomTo(zoom/1.15);$('zf').onclick=()=>{const a=curAnchor();fitW();zoom=1;setW();restore(a)};
+function doGoto(){const v=$('goto').value.trim();if(v in lhLabel)gotoPage(docs[0].pages[lhLabel[v]].g,null,true);else{$('goto').style.background='#fecaca';setTimeout(()=>$('goto').style.background='',600)}}
+$('gobtn').onclick=doGoto;$('goto').addEventListener('keydown',e=>{if(e.key==='Enter')doGoto()});
+document.addEventListener('keydown',e=>{const inInp=/INPUT|TEXTAREA/.test(document.activeElement.tagName);
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='f'){e.preventDefault();$('q').focus();$('q').select()}
+  else if(e.key==='/'&&!inInp){e.preventDefault();$('q').focus();$('q').select()}
+  else if(e.key==='F3'){e.preventDefault();goHit(e.shiftKey?HI-1:HI+1)}});
+window.addEventListener('resize',()=>{});
+// ---------- init
+buildViewer();fitW();setW();pages.forEach(p=>io.observe(p.el));buildSrc();renderEmpty();updSrc({});updPos();
+</script>
+</body>
+</html>

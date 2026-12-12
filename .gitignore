@@ -1,0 +1,6 @@
+.cache/
+dist/
+build/
+*.spec
+__pycache__/
+loesungsheft/_loes.html

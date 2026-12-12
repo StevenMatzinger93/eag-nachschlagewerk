@@ -1,0 +1,93 @@
+name: Neue Version bauen und veröffentlichen
+
+# Startet automatisch, sobald die Datei VERSION auf main geändert wird.
+# Erstellt dann das Tag v<VERSION> und das Release mit exe und HTML.
+# Kann auch von Hand unter "Actions" -> "Run workflow" gestartet werden (baut und veröffentlicht die aktuelle VERSION neu).
+on:
+  push:
+    branches: [main]
+    paths: [VERSION]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  html:
+    name: HTML bauen
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Werkzeuge installieren
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q poppler-utils
+          pip install pillow
+      - name: Nachschlagewerk bauen
+        run: python werkzeug/bauen.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: html
+          path: dist/
+
+  exe:
+    name: Windows-App (exe) bauen
+    needs: html
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: html
+          path: dist
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Werkzeuge installieren
+        run: pip install pywebview pyinstaller
+      - name: exe bauen
+        run: >
+          pyinstaller --noconfirm --onefile --windowed
+          --name EAG_Nachschlagewerk
+          --icon app/icon.ico
+          --add-data "dist/EAG_Nachschlagewerk.html;."
+          --add-data "dist/version.txt;."
+          app/nachschlagewerk_app.py
+      - name: exe testen
+        shell: pwsh
+        run: |
+          $p = Start-Process -FilePath dist\EAG_Nachschlagewerk.exe -ArgumentList "--selftest" -Wait -PassThru -NoNewWindow
+          if ($p.ExitCode -ne 0) { throw "Selbsttest fehlgeschlagen" }
+          Get-Item dist\EAG_Nachschlagewerk.exe | Select-Object Name, Length
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exe
+          path: dist/EAG_Nachschlagewerk.exe
+
+  release:
+    name: Auf GitHub veröffentlichen
+    needs: [html, exe]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: out
+      - name: Versionshinweise aus CHANGELOG.md holen
+        id: v
+        run: |
+          V="$(cat VERSION | tr -d '[:space:]')"
+          echo "tag=v$V" >> "$GITHUB_OUTPUT"
+          awk -v v="$V" '/^## /{f=($2==v)} f' CHANGELOG.md | tail -n +2 > notes.md
+          printf '\n---\n**Herunterladen:** `EAG_Nachschlagewerk.exe` unten unter *Assets* anklicken und starten. Anleitung: siehe [README](https://github.com/%s#readme).\n' "$GITHUB_REPOSITORY" >> notes.md
+          cat notes.md
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.v.outputs.tag }}
+          target_commitish: ${{ github.sha }}
+          name: EAG Nachschlagewerk ${{ steps.v.outputs.tag }}
+          body_path: notes.md
+          make_latest: true
+          files: |
+            out/exe/EAG_Nachschlagewerk.exe
+            out/html/EAG_Nachschlagewerk.html

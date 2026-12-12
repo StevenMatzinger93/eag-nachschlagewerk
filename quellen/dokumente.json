@@ -1,0 +1,105 @@
+{
+  "titel": "EAG Nachschlagewerk",
+  "fach": "Elektrische Antriebstechnik Grundlagen",
+  "dateiname": "EAG_Nachschlagewerk",
+  "repo": "https://github.com/StevenMatzinger93/eag-nachschlagewerk",
+  "inhaltsverzeichnis_bis_seite": 8,
+  "kopf_fuss_muster": "^EAG 20\\d\\d \\||^Seite \\d+ von \\d+$",
+  "dokumente": [
+    {
+      "datei": "00_Lehrheft_EAG.pdf",
+      "name": "Lehrheft Elektrische Antriebstechnik Grundlagen (mit eingetragenen Lösungen)",
+      "kuerzel": "LH",
+      "art": "lh"
+    },
+    {
+      "datei": "01_Loesungsheft_EAG.pdf",
+      "name": "Lösungsheft – alle Aufgaben, Übungen und Folienfragen mit Antworten",
+      "kuerzel": "LÖS",
+      "art": "loes"
+    },
+    {
+      "datei": "TB1_Ueberblick_Elektrische_Antriebe.pdf",
+      "name": "Theorieblock 1 – Elektrische Antriebe im Überblick (Folien)",
+      "kuerzel": "TB1",
+      "art": "tb",
+      "kapitel": "1"
+    },
+    {
+      "datei": "Ue1_Typenschilder.pdf",
+      "name": "Übung 1 – Typenschilder (ausgefüllt)",
+      "kuerzel": "Ü1",
+      "art": "auf",
+      "kapitel": "1"
+    },
+    {
+      "datei": "TB2_Grundlagen.pdf",
+      "name": "Theorieblock 2 – Mechanische und elektrotechnische Grundlagen (Folien)",
+      "kuerzel": "TB2",
+      "art": "tb"
+    },
+    {
+      "datei": "Ue2_Mechanische_Grundlagen.pdf",
+      "name": "Übung 2 – Mechanische Grundlagen (ausgefüllt)",
+      "kuerzel": "Ü2",
+      "art": "auf",
+      "kapitel": "2"
+    },
+    {
+      "datei": "Ue3_Elektrische_Grundlagen.pdf",
+      "name": "Übung 3 – Elektrische Grundlagen (ausgefüllt)",
+      "kuerzel": "Ü3",
+      "art": "auf",
+      "kapitel": "3"
+    },
+    {
+      "datei": "TB3_Gleichstrommaschine.pdf",
+      "name": "Theorieblock 3 – Gleichstrommaschine (Folien)",
+      "kuerzel": "TB3",
+      "art": "tb",
+      "kapitel": "4"
+    },
+    {
+      "datei": "Ue4_Gleichstrommaschine.pdf",
+      "name": "Übung 4 – Gleichstrommaschine (ausgefüllt)",
+      "kuerzel": "Ü4",
+      "art": "auf",
+      "kapitel": "4"
+    },
+    {
+      "datei": "TB4_Drehfeldmaschinen.pdf",
+      "name": "Theorieblock 4 – Drehfeldmaschinen (Folien)",
+      "kuerzel": "TB4",
+      "art": "tb",
+      "kapitel": "5"
+    },
+    {
+      "datei": "Ue5_Drehstrom.pdf",
+      "name": "Übung 5 – Drehstrom (ausgefüllt)",
+      "kuerzel": "Ü5",
+      "art": "auf",
+      "kapitel": "5"
+    },
+    {
+      "datei": "Ue6_Asynchronmaschine.pdf",
+      "name": "Übung 6 – Asynchronmaschine (ausgefüllt)",
+      "kuerzel": "Ü6",
+      "art": "auf",
+      "kapitel": "5"
+    },
+    {
+      "datei": "Ue7_Typenschilder_Asynchronmaschine.pdf",
+      "name": "Übung 7 – Typenschilder Asynchronmaschine (ausgefüllt)",
+      "kuerzel": "Ü7",
+      "art": "auf",
+      "kapitel": "5"
+    },
+    {
+      "datei": "TB6_Servoantriebe.pdf",
+      "name": "Theorieblock 6 – Servoantriebe (Folien)",
+      "kuerzel": "TB6",
+      "art": "tb",
+      "kapitel": "7"
+    }
+  ]
+}
